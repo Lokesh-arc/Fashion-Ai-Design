@@ -1,0 +1,175 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-stylesense-frontend-application-shell-with-top-level-navigation-and-pages-1-preferences-2-visual-inputs-3-recommendations-and-4-history-all-user-facing-text-must-be-in-english",
+      "featureTitle": "Create the StyleSense frontend application shell with top-level navigation and pages: (1) Preferences, (2) Visual Inputs, (3) Recommendations, and (4) History. All user-facing text must be in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/pages/HistoryPage.tsx",
+        "frontend/src/pages/PreferencesPage.tsx",
+        "frontend/src/pages/RecommendationsPage.tsx",
+        "frontend/src/pages/VisualInputsPage.tsx",
+        "frontend/src/router.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-out-and-gate-personalized-features-so-each-signed-in-principal-has-separate-saved-preferences-uploads-and-recommendation-history",
+      "featureTitle": "Implement Internet Identity sign-in/out and gate personalized features so each signed-in Principal has separate saved preferences, uploads, and recommendation history.",
+      "files": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/components/auth/AuthGate.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/useCurrentUserProfile.ts",
+        "frontend/src/pages/HistoryPage.tsx",
+        "frontend/src/pages/PreferencesPage.tsx",
+        "frontend/src/pages/RecommendationsPage.tsx",
+        "frontend/src/pages/VisualInputsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-fashion-preferences-form-that-collects-and-saves-style-keywords-free-text-selectable-tags-sizes-top-bottom-shoes-typical-occasions-e-g-work-casual-formal-party-travel-budget-range-preferred-colors-disliked-colors-climate-season-and-any-constraints-e-g-vegan-materials-support-viewing-and-editing-the-saved-preferences",
+      "featureTitle": "Build a Fashion Preferences form that collects and saves: style keywords (free text + selectable tags), sizes (top/bottom/shoes), typical occasions (e.g., work, casual, formal, party, travel), budget range, preferred colors, disliked colors, climate/season, and any constraints (e.g., vegan materials). Support viewing and editing the saved preferences.",
+      "files": [
+        "frontend/src/components/preferences/PreferencesForm.tsx",
+        "frontend/src/components/preferences/TagSelector.tsx",
+        "frontend/src/pages/PreferencesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-visual-inputs-upload-flow-that-allows-users-to-attach-one-or-more-images-e-g-wardrobe-outfit-photos-with-optional-notes-per-image-persist-uploaded-images-as-blobs-and-metadata-filename-content-type-size-createdat-notes-per-user-and-allow-listing-and-deletion",
+      "featureTitle": "Add Visual Inputs upload flow that allows users to attach one or more images (e.g., wardrobe/outfit photos) with optional notes per image. Persist uploaded images (as blobs) and metadata (filename, content type, size, createdAt, notes) per user, and allow listing and deletion.",
+      "files": [
+        "frontend/src/components/visual-inputs/VisualInputUploader.tsx",
+        "frontend/src/components/visual-inputs/VisualInputsList.tsx",
+        "frontend/src/constants/uploads.ts",
+        "frontend/src/pages/VisualInputsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-recommendations-page-that-lets-a-signed-in-user-select-an-occasion-choose-which-uploaded-images-to-consider-optional-generate-recommendations-and-view-results-in-a-readable-card-layout-outfits-styling-guidance-and-trend-insights-save-each-generation-to-a-per-user-history-and-allow-re-opening-past-results",
+      "featureTitle": "Create a Recommendations page that lets a signed-in user: select an occasion, choose which uploaded images to consider (optional), generate recommendations, and view results in a readable card layout (outfits, styling guidance, and trend insights). Save each generation to a per-user history and allow re-opening past results.",
+      "files": [
+        "frontend/src/components/history/HistoryDetail.tsx",
+        "frontend/src/components/history/HistoryList.tsx",
+        "frontend/src/components/recommendations/RecommendationGeneratorForm.tsx",
+        "frontend/src/components/recommendations/RecommendationResultCards.tsx",
+        "frontend/src/pages/HistoryPage.tsx",
+        "frontend/src/pages/RecommendationsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-a-coherent-distinct-visual-theme-for-stylesense-and-apply-it-consistently-across-pages-typography-spacing-color-palette-and-component-styling-using-tailwind-existing-ui-components-avoid-a-blue-purple-primary-palette",
+      "featureTitle": "Define a coherent, distinct visual theme for StyleSense and apply it consistently across pages (typography, spacing, color palette, and component styling) using Tailwind + existing UI components. Avoid a blue/purple primary palette.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/pages/HistoryPage.tsx",
+        "frontend/src/pages/PreferencesPage.tsx",
+        "frontend/src/pages/RecommendationsPage.tsx",
+        "frontend/src/pages/VisualInputsPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-static-brand-assets-for-stylesense-logo-hero-cover-illustration-and-render-them-in-the-app-e-g-header-and-landing-empty-states-from-frontend-public-assets-generated-without-routing-images-through-the-backend",
+      "featureTitle": "Generate and include static brand assets for StyleSense (logo + hero/cover illustration) and render them in the app (e.g., header and landing/empty states) from frontend/public/assets/generated without routing images through the backend.",
+      "files": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/pages/RecommendationsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

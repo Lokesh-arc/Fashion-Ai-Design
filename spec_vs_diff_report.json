@@ -1,0 +1,138 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T09:06:33.949Z",
+  "summary": "Diff adds a Motoko backend actor with per-user maps for profiles/preferences/visual inputs/recommendations, plus a React app shell with header/footer, auth gate, preferences form, visual input upload/list, recommendation generation UI components, and history list/detail components. However, the diff evidence is incomplete for routing/pages integration, brand hero asset usage, visual-input note editing, and some upload UX requirements.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Create the StyleSense frontend application shell with top-level navigation and pages: Preferences, Visual Inputs, Recommendations, History.",
+      "reason": "Header/navigation components exist, but the diff does not show the actual route/page files or router configuration that defines and renders the four pages. Only components are shown; no evidence that navigation works end-to-end.",
+      "evidence": [
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Gate personalized features so signed-out users are prompted to sign in; each Principal has separate saved preferences/uploads/history.",
+      "reason": "AuthGate component exists, but there is no evidence it is applied to the relevant pages/routes. Backend enforces authorization checks, but UI-level gating/prompting for all personalized sections is not evidenced.",
+      "evidence": [
+        "frontend/src/components/auth/AuthGate.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Allow users to add/edit a short note for an uploaded image and it persists.",
+      "reason": "Upload supports providing notes at upload time, and list displays notes, but there is no evidence of an edit-note UI/action after upload (no update method/hook shown; list has no edit controls).",
+      "evidence": [
+        "frontend/src/components/visual-inputs/VisualInputUploader.tsx",
+        "frontend/src/components/visual-inputs/VisualInputsList.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "The UI shows a clear maximum upload size limit and blocks uploads exceeding it.",
+      "reason": "Blocking is implemented via a size check and error toast, but the diff does not show any explicit, persistent UI text indicating the maximum upload size limit (e.g., helper text near the uploader).",
+      "evidence": [
+        "frontend/src/components/visual-inputs/VisualInputUploader.tsx",
+        "frontend/src/constants/uploads.ts"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Deterministic recommendation generator uses saved preferences + image notes/metadata as inputs, returns structured results, varies outputs by colors/occasions/budget/season/constraints, and returns a clear response/error when preferences are missing.",
+      "reason": "Frontend calls `generateRecommendation` and expects a structured `RecommendationResponse`, and UI checks for missing preferences before calling. But the backend generator implementation is truncated; there is insufficient evidence that outputs vary by the specified fields or that image notes/metadata are incorporated deterministically.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/recommendations/RecommendationGeneratorForm.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Recommendations page that supports selecting occasion, choosing which uploaded images to consider, generating recommendations, and saving/viewing history with loading/error states.",
+      "reason": "Generator form and result cards exist, plus history list/detail components, but there is no evidence of the actual Recommendations page wiring these together, nor the History page that allows re-opening past results in a page-level flow.",
+      "evidence": [
+        "frontend/src/components/recommendations/RecommendationGeneratorForm.tsx",
+        "frontend/src/components/recommendations/RecommendationResultCards.tsx",
+        "frontend/src/components/history/HistoryList.tsx",
+        "frontend/src/components/history/HistoryDetail.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Generate and include static brand assets (logo + hero illustration) under frontend/public/assets/generated and render them in the app (logo in header and hero illustration in a prominent screen).",
+      "reason": "Header references the logo path, but the diff does not include evidence that the generated image files exist under `frontend/public/assets/generated`, and there is no evidence of the hero/cover illustration being rendered on any screen/empty state.",
+      "evidence": [
+        "frontend/src/components/AppHeader.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile concept with name plus a mandatory profile setup dialog (Welcome flow) and profile read/write backend APIs.",
+      "reason": "BuildRequest did not ask for user profiles or a name-based onboarding dialog; only preferences, uploads, recommendations, and history were requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/useCurrentUserProfile.ts",
+        "frontend/src/components/AppHeader.tsx"
+      ]
+    },
+    {
+      "description": "Footer credit/link to an external site (caffeine.ai) with a heart icon.",
+      "reason": "Not requested as part of requirements; could be considered extra branding/attribution functionality.",
+      "evidence": [
+        "frontend/src/components/AppFooter.tsx"
+      ]
+    },
+    {
+      "description": "Access control secret initialization via URL parameter `caffeineAdminToken` and `_initializeAccessControlWithSecret` call.",
+      "reason": "Not requested in the BuildRequest; authentication requirement focused on Internet Identity and per-principal data separation, not admin-token bootstrapping.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppFooter.tsx",
+    "frontend/src/components/AppHeader.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/auth/AuthGate.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/history/HistoryDetail.tsx",
+    "frontend/src/components/history/HistoryList.tsx",
+    "frontend/src/components/preferences/PreferencesForm.tsx",
+    "frontend/src/components/preferences/TagSelector.tsx",
+    "frontend/src/components/recommendations/RecommendationGeneratorForm.tsx",
+    "frontend/src/components/recommendations/RecommendationResultCards.tsx",
+    "frontend/src/components/visual-inputs/VisualInputUploader.tsx",
+    "frontend/src/components/visual-inputs/VisualInputsList.tsx",
+    "frontend/src/constants/uploads.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCurrentUserProfile.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/HistoryPage.tsx",
+    "frontend/src/pages/PreferencesPage.tsx",
+    "frontend/src/pages/RecommendationsPage.tsx",
+    "frontend/src/pages/VisualInputsPage.tsx",
+    "frontend/src/router.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

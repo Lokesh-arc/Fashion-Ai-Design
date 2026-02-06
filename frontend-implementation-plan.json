@@ -1,0 +1,306 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "StyleSense Frontend (Preferences, Visual Uploads, Recommendations, History)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create the StyleSense app shell with top-level navigation and pages for Preferences, Visual Inputs, Recommendations, and History (English-only UI text).",
+      "acceptanceCriteria": [
+        "A user can navigate between Preferences, Visual Inputs, Recommendations, and History pages without errors.",
+        "All headings, labels, buttons, and helper text are written in English.",
+        "App builds successfully with the existing React+TypeScript template."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main application shell layout (header + content) and mount routing for the four required pages; ensure all user-facing text is English."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "create",
+          "description": "Add app routing configuration that registers routes for Preferences, Visual Inputs, Recommendations, and History, and provides a not-found fallback screen in English."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "create",
+          "description": "Implement a persistent top navigation header with links to the four required pages and a dedicated area for sign-in/out controls (wired in REQ-2)."
+        },
+        {
+          "path": "frontend/src/pages/PreferencesPage.tsx",
+          "operation": "create",
+          "description": "Create the Preferences page container and placeholder layout to be filled with the preferences form (REQ-3)."
+        },
+        {
+          "path": "frontend/src/pages/VisualInputsPage.tsx",
+          "operation": "create",
+          "description": "Create the Visual Inputs page container and placeholder layout to be filled with upload/list/delete UI (REQ-4)."
+        },
+        {
+          "path": "frontend/src/pages/RecommendationsPage.tsx",
+          "operation": "create",
+          "description": "Create the Recommendations page container and placeholder layout to be filled with the generator UI and results cards (REQ-6)."
+        },
+        {
+          "path": "frontend/src/pages/HistoryPage.tsx",
+          "operation": "create",
+          "description": "Create the History page container and placeholder layout to be filled with history listing and detail view (REQ-6)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement Internet Identity sign-in/out and gate personalized features per Principal, including user profile setup and data separation via authenticated actor usage.",
+      "acceptanceCriteria": [
+        "When signed out, the app prompts the user to sign in to save and view personalized data.",
+        "When signed in as different identities, each identity sees only its own preferences/uploads/history.",
+        "No edits are required in any immutable hook paths; authentication is integrated via composition in new components/pages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a login/logout button using the existing Internet Identity hook and clear React Query cache on logout. Use the selected \"authorization\" component guidance for the login flow; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an auth gating wrapper that shows an English sign-in prompt (and optional illustration/empty state) when unauthenticated, otherwise renders the protected content. Use the selected \"authorization\" component guidance for gating behavior; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Implement a first-login profile setup dialog that asks for a display name and saves it via backend getCallerUserProfile/saveCallerUserProfile, avoiding principal display. Use the selected \"authorization\" component guidance for profile setup timing; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches getCallerUserProfile with correct loading semantics based on actor availability to prevent profile-setup modal flash. Use the selected \"authorization\" component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useBackendActor.ts",
+          "operation": "create",
+          "description": "Create a thin wrapper hook around the existing useActor() to expose the backend actor with consistent error/loading handling for authenticated pages (without modifying immutable hooks)."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Wire LoginButton into the header and display the current user's profile name when available; ensure logout clears personalized UI state by relying on React Query cache clearing. Use the selected \"authorization\" component guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PreferencesPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the preferences content in AuthGate so signed-out users see a sign-in prompt and signed-in users see their saved preferences."
+        },
+        {
+          "path": "frontend/src/pages/VisualInputsPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the visual inputs content in AuthGate so signed-out users see a sign-in prompt and signed-in users see their uploads."
+        },
+        {
+          "path": "frontend/src/pages/RecommendationsPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the recommendations content in AuthGate so signed-out users see a sign-in prompt and signed-in users can generate and view recommendations."
+        },
+        {
+          "path": "frontend/src/pages/HistoryPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the history content in AuthGate so signed-out users see a sign-in prompt and signed-in users see their own history."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build a Fashion Preferences form with required fields and support viewing/editing persisted preferences for the signed-in user.",
+      "acceptanceCriteria": [
+        "The form includes fields for style, sizes, occasions, budget, preferred colors, disliked colors, season/climate, and constraints.",
+        "On Save, the preferences persist to the backend and reload correctly after refresh.",
+        "A signed-in user can edit preferences and see updated saved values."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/preferences/PreferencesForm.tsx",
+          "operation": "create",
+          "description": "Implement the preferences form UI and validation (English labels/help), including style keywords (free text + selectable tags), sizes (top/bottom/shoes), occasions multi-select, budget range, preferred/disliked colors, climate/season, and constraints."
+        },
+        {
+          "path": "frontend/src/hooks/usePreferences.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getPreferences and savePreferences with optimistic UI where appropriate and robust error handling for authorization failures."
+        },
+        {
+          "path": "frontend/src/pages/PreferencesPage.tsx",
+          "operation": "modify",
+          "description": "Wire PreferencesForm into the page, load existing preferences on mount, allow editing, and show save/loading/error states in English."
+        },
+        {
+          "path": "frontend/src/components/preferences/TagSelector.tsx",
+          "operation": "create",
+          "description": "Create a reusable tag selector for common style keywords/occasions to complement free-text input (no backend changes), keeping all user-facing text in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add Visual Inputs upload flow with per-image notes, listing, deletion, persistence, and a clear maximum upload size limit enforced in the UI.",
+      "acceptanceCriteria": [
+        "User can select and upload at least 1 image and see it listed afterward with filename, size, and timestamp.",
+        "User can add/edit a short note for an uploaded image and it persists.",
+        "User can delete an uploaded image and it is removed from backend storage and the UI list.",
+        "The UI shows a clear maximum upload size limit and blocks uploads exceeding it."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/constants/uploads.ts",
+          "operation": "create",
+          "description": "Define frontend-only upload constraints (e.g., MAX_IMAGE_BYTES) and human-readable formatting helpers used across Visual Inputs and Recommendations screens (English-only messages)."
+        },
+        {
+          "path": "frontend/src/hooks/useVisualInputs.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listVisualInputs, uploadVisualInput, and deleteVisualInput with cache invalidation and error handling."
+        },
+        {
+          "path": "frontend/src/components/visual-inputs/VisualInputUploader.tsx",
+          "operation": "create",
+          "description": "Build an image uploader that converts selected files to ExternalBlob, shows upload progress, enforces the maximum size limit, and submits filename/contentType/size/notes. Use the selected \"blob-storage\" component capability (ExternalBlob + progress + direct URLs); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/visual-inputs/VisualInputsList.tsx",
+          "operation": "create",
+          "description": "Render a list/grid of uploaded visual inputs with thumbnail via direct URL, filename, size, timestamp, editable notes, and delete action. Use the selected \"blob-storage\" component capability (getDirectURL for display); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/VisualInputsPage.tsx",
+          "operation": "modify",
+          "description": "Wire VisualInputUploader and VisualInputsList into the page, show the maximum upload size limit prominently, and handle loading/empty/error states in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create Recommendations page for generating and viewing structured results with card layout, and History page for listing and re-opening past recommendation runs.",
+      "acceptanceCriteria": [
+        "User can click Generate and see results rendered without page reload.",
+        "The generation result is stored in backend history and appears in the History page/list.",
+        "User can open a past recommendation run and view the same content again.",
+        "The UI handles loading and error states (e.g., missing preferences, upload too large)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useRecommendations.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for generateRecommendation and getRecommendationHistory, including consistent loading/error handling and cache updates after generation."
+        },
+        {
+          "path": "frontend/src/components/recommendations/RecommendationGeneratorForm.tsx",
+          "operation": "create",
+          "description": "Implement generator controls: occasion selection, optional selection of uploaded visual inputs to consider, and a Generate button with loading and error states (English-only)."
+        },
+        {
+          "path": "frontend/src/components/recommendations/RecommendationResultCards.tsx",
+          "operation": "create",
+          "description": "Render a readable card layout for outfits (3–5), styling guidance, and trend insights using the structured backend types (no freeform parsing required)."
+        },
+        {
+          "path": "frontend/src/pages/RecommendationsPage.tsx",
+          "operation": "modify",
+          "description": "Wire RecommendationGeneratorForm and RecommendationResultCards into the page, keep state client-side for the current run, and display clear error messaging when preferences are missing or other failures occur."
+        },
+        {
+          "path": "frontend/src/components/history/HistoryList.tsx",
+          "operation": "create",
+          "description": "Implement a history list UI showing past runs (occasion + timestamp) and allow selecting a run to view details."
+        },
+        {
+          "path": "frontend/src/components/history/HistoryDetail.tsx",
+          "operation": "create",
+          "description": "Render a selected history item using the same RecommendationResultCards presentation to ensure consistent output display."
+        },
+        {
+          "path": "frontend/src/pages/HistoryPage.tsx",
+          "operation": "modify",
+          "description": "Wire HistoryList and HistoryDetail into the page and ensure selecting a past run re-opens and displays the same structured content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Define and apply a coherent fashion-oriented visual theme using Tailwind and existing UI components, avoiding a blue/purple primary palette.",
+      "acceptanceCriteria": [
+        "All pages share a consistent theme (colors, typography, and layout rhythm).",
+        "Primary UI accents are not blue/purple.",
+        "Forms and results cards look intentional and aligned with a fashion-oriented product."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Update CSS variables (primary/secondary/accent/background/foreground) to a warm neutral fashion-oriented palette (e.g., sand/espresso/coral accents) and adjust base typography/spacing where appropriate; ensure primary accents are not blue/purple."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions if needed to support the new palette and consistent page rhythm (without introducing a blue/purple primary)."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Apply the theme consistently in the header (spacing, typography, nav link styling) using Tailwind utilities and existing UI components."
+        },
+        {
+          "path": "frontend/src/pages/PreferencesPage.tsx",
+          "operation": "modify",
+          "description": "Ensure page layout and form presentation follow the shared theme (typography, spacing, card-like sections) using Tailwind utilities and existing UI components."
+        },
+        {
+          "path": "frontend/src/pages/VisualInputsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure page layout, upload panel, and list styling follow the shared theme using Tailwind utilities and existing UI components."
+        },
+        {
+          "path": "frontend/src/pages/RecommendationsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure generator controls and results cards follow the shared theme with clear visual hierarchy."
+        },
+        {
+          "path": "frontend/src/pages/HistoryPage.tsx",
+          "operation": "modify",
+          "description": "Ensure history list/detail layout aligns with the theme and matches recommendations card styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Include generated static brand assets (logo + hero illustration) under frontend/public/assets/generated and render them in the UI without backend routing.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced by the UI.",
+        "Logo is visible in the app header (or equivalent top branding area).",
+        "A hero/cover illustration is used in at least one prominent screen (e.g., landing/empty state for Recommendations)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/stylesense-logo.dim_512x256.png",
+          "operation": "create",
+          "description": "Add the provided generated logo asset file at the exact path for static hosting and UI reference."
+        },
+        {
+          "path": "frontend/public/assets/generated/stylesense-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the provided generated hero/cover illustration asset file at the exact path for static hosting and UI reference."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Render the logo image from frontend/public/assets/generated/stylesense-logo.dim_512x256.png in the header branding area."
+        },
+        {
+          "path": "frontend/src/pages/RecommendationsPage.tsx",
+          "operation": "modify",
+          "description": "Use the hero illustration from frontend/public/assets/generated/stylesense-hero.dim_1600x900.png in a prominent empty/landing state (e.g., before first generation or when no history), with English-only supporting text."
+        }
+      ]
+    }
+  ]
+}

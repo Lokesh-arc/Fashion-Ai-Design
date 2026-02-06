@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "StyleSense: a Generative AI–powered fashion recommendation web app that provides personalized outfit suggestions, styling guidance, and trend-based insights from user preferences and visual inputs using Gemini.",
+  "architectural_notes": [
+    "Web app front-end built with HTML/CSS/JavaScript",
+    "Use Gemini API for generative recommendations and fashion/styling text generation",
+    "Support multimodal inputs (text preferences + image uploads) for recommendation generation"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal wordmark logo reading \"StyleSense\" with a chic fashion aesthetic (stylesense-logo.dim_512x256.png)\n- Editorial-style hero illustration featuring wardrobe/clothing silhouettes on a warm neutral background (stylesense-hero.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-stylesense-frontend-application-shell-with-top-level-navigation-and-pages-1-preferences-2-visual-inputs-3-recommendations-and-4-history-all-user-facing-text-must-be-in-english",
+      "title": "Create the StyleSense frontend application shell with top-level navigation and pages: (1) Preferences, (2) Visual Inputs, (3) Recommendations, and (4) History. All user-facing text must be in English.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-sign-in-out-and-gate-personalized-features-so-each-signed-in-principal-has-separate-saved-preferences-uploads-and-recommendation-history",
+      "title": "Implement Internet Identity sign-in/out and gate personalized features so each signed-in Principal has separate saved preferences, uploads, and recommendation history.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-fashion-preferences-form-that-collects-and-saves-style-keywords-free-text-selectable-tags-sizes-top-bottom-shoes-typical-occasions-e-g-work-casual-formal-party-travel-budget-range-preferred-colors-disliked-colors-climate-season-and-any-constraints-e-g-vegan-materials-support-viewing-and-editing-the-saved-preferences",
+      "title": "Build a Fashion Preferences form that collects and saves: style keywords (free text + selectable tags), sizes (top/bottom/shoes), typical occasions (e.g., work, casual, formal, party, travel), budget range, preferred colors, disliked colors, climate/season, and any constraints (e.g., vegan materials). Support viewing and editing the saved preferences.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-visual-inputs-upload-flow-that-allows-users-to-attach-one-or-more-images-e-g-wardrobe-outfit-photos-with-optional-notes-per-image-persist-uploaded-images-as-blobs-and-metadata-filename-content-type-size-createdat-notes-per-user-and-allow-listing-and-deletion",
+      "title": "Add Visual Inputs upload flow that allows users to attach one or more images (e.g., wardrobe/outfit photos) with optional notes per image. Persist uploaded images (as blobs) and metadata (filename, content type, size, createdAt, notes) per user, and allow listing and deletion.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-recommendations-page-that-lets-a-signed-in-user-select-an-occasion-choose-which-uploaded-images-to-consider-optional-generate-recommendations-and-view-results-in-a-readable-card-layout-outfits-styling-guidance-and-trend-insights-save-each-generation-to-a-per-user-history-and-allow-re-opening-past-results",
+      "title": "Create a Recommendations page that lets a signed-in user: select an occasion, choose which uploaded images to consider (optional), generate recommendations, and view results in a readable card layout (outfits, styling guidance, and trend insights). Save each generation to a per-user history and allow re-opening past results.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-a-coherent-distinct-visual-theme-for-stylesense-and-apply-it-consistently-across-pages-typography-spacing-color-palette-and-component-styling-using-tailwind-existing-ui-components-avoid-a-blue-purple-primary-palette",
+      "title": "Define a coherent, distinct visual theme for StyleSense and apply it consistently across pages (typography, spacing, color palette, and component styling) using Tailwind + existing UI components. Avoid a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-static-brand-assets-for-stylesense-logo-hero-cover-illustration-and-render-them-in-the-app-e-g-header-and-landing-empty-states-from-frontend-public-assets-generated-without-routing-images-through-the-backend",
+      "title": "Generate and include static brand assets for StyleSense (logo + hero/cover illustration) and render them in the app (e.g., header and landing/empty states) from frontend/public/assets/generated without routing images through the backend.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Collect user fashion preferences (style, sizes, occasions, budget, colors) via a web UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Allow users to provide visual inputs (e.g., upload outfit/wardrobe images) for recommendations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Generate personalized outfit recommendations using Gemini based on preferences + visual inputs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Provide AI-generated styling guidance (pairing tips, do/don’ts, accessory suggestions) alongside recommendations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Provide trend-based insights (what’s trending, seasonal suggestions) generated by the AI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Build a front-end in HTML/CSS/JavaScript to display inputs and AI outputs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement a recommendation generator endpoint that produces: (a) 3–5 outfit recommendations with item lists, (b) AI-style styling guidance (pairing tips, do/don’ts, accessory suggestions), and (c) trend-based insights (what’s trending + seasonal suggestions). Because third-party LLM integrations (including Gemini) are not supported, implement a deterministic, rules/template-based generator that uses the saved preferences + image notes/metadata as inputs, and structure the code so the generator can be swapped later without changing the UI contract.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "StyleSense",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

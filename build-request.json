@@ -1,0 +1,168 @@
+{
+  "kind": "build_request",
+  "title": "StyleSense: Fashion preferences + image upload + AI-like recommendations (Gemini-ready stub)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the StyleSense frontend application shell with top-level navigation and pages: (1) Preferences, (2) Visual Inputs, (3) Recommendations, and (4) History. All user-facing text must be in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "This Generative AI platform provides personalized fashion recommendations based on user preferences and visual inputs. It delivers intelligent outfit suggestions, styling guidance, and trend-based insights through AI-powered content generation and analysis."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can navigate between Preferences, Visual Inputs, Recommendations, and History pages without errors.",
+        "All headings, labels, buttons, and helper text are written in English.",
+        "App builds successfully with the existing React+TypeScript template."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement Internet Identity sign-in/out and gate personalized features so each signed-in Principal has separate saved preferences, uploads, and recommendation history.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "provides personalized fashion recommendations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When signed out, the app prompts the user to sign in to save and view personalized data.",
+        "When signed in as different identities, each identity sees only its own preferences/uploads/history.",
+        "No edits are required in any immutable hook paths; authentication is integrated via composition in new components/pages."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a Fashion Preferences form that collects and saves: style keywords (free text + selectable tags), sizes (top/bottom/shoes), typical occasions (e.g., work, casual, formal, party, travel), budget range, preferred colors, disliked colors, climate/season, and any constraints (e.g., vegan materials). Support viewing and editing the saved preferences.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Collect user fashion preferences (style, sizes, occasions, budget, colors) via a web UI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The form includes fields for style, sizes, occasions, budget, preferred colors, disliked colors, season/climate, and constraints.",
+        "On Save, the preferences persist to the backend and reload correctly after refresh.",
+        "A signed-in user can edit preferences and see updated saved values."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add Visual Inputs upload flow that allows users to attach one or more images (e.g., wardrobe/outfit photos) with optional notes per image. Persist uploaded images (as blobs) and metadata (filename, content type, size, createdAt, notes) per user, and allow listing and deletion.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Allow users to provide visual inputs (e.g., upload outfit/wardrobe images) for recommendations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can select and upload at least 1 image and see it listed afterward with filename, size, and timestamp.",
+        "User can add/edit a short note for an uploaded image and it persists.",
+        "User can delete an uploaded image and it is removed from backend storage and the UI list.",
+        "The UI shows a clear maximum upload size limit and blocks uploads exceeding it."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a recommendation generator endpoint that produces: (a) 3–5 outfit recommendations with item lists, (b) AI-style styling guidance (pairing tips, do/don’ts, accessory suggestions), and (c) trend-based insights (what’s trending + seasonal suggestions). Because third-party LLM integrations (including Gemini) are not supported, implement a deterministic, rules/template-based generator that uses the saved preferences + image notes/metadata as inputs, and structure the code so the generator can be swapped later without changing the UI contract.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Generate personalized outfit recommendations using Gemini based on preferences + visual inputs",
+          "Provide AI-generated styling guidance (pairing tips, do/don’ts, accessory suggestions) alongside recommendations",
+          "Provide trend-based insights (what’s trending, seasonal suggestions) generated by the AI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling the backend generation method returns a structured result containing outfit recommendations, styling guidance, and trend insights.",
+        "Outputs vary based on at least: preferred colors, occasions, budget range, season/climate, and constraints.",
+        "If the user has no preferences saved, the backend returns a clear error or a request-to-complete-preferences response handled by the UI.",
+        "The backend exposes a stable result type used by the frontend (no frontend parsing of freeform text required)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a Recommendations page that lets a signed-in user: select an occasion, choose which uploaded images to consider (optional), generate recommendations, and view results in a readable card layout (outfits, styling guidance, and trend insights). Save each generation to a per-user history and allow re-opening past results.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Build a front-end in HTML/CSS/JavaScript to display inputs and AI outputs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can click Generate and see results rendered without page reload.",
+        "The generation result is stored in backend history and appears in the History page/list.",
+        "User can open a past recommendation run and view the same content again.",
+        "The UI handles loading and error states (e.g., missing preferences, upload too large)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Define a coherent, distinct visual theme for StyleSense and apply it consistently across pages (typography, spacing, color palette, and component styling) using Tailwind + existing UI components. Avoid a blue/purple primary palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share a consistent theme (colors, typography, and layout rhythm).",
+        "Primary UI accents are not blue/purple.",
+        "Forms and results cards look intentional and aligned with a fashion-oriented product."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate and include static brand assets for StyleSense (logo + hero/cover illustration) and render them in the app (e.g., header and landing/empty states) from frontend/public/assets/generated without routing images through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced by the UI.",
+        "Logo is visible in the app header (or equivalent top branding area).",
+        "A hero/cover illustration is used in at least one prominent screen (e.g., landing/empty state for Recommendations)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; add backend/migration.mo only if state upgrades are needed.",
+    "Do not modify any files under frontend/src/components/ui or any paths listed as immutable in SYSTEM_CONTEXT.",
+    "Do not integrate third-party LLM providers (including Gemini); implement an internal deterministic generator with a stable API contract instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Implementing actual Gemini/LLM API calls or any external AI service integration.",
+    "Real-time features (websockets/chat) or social logins beyond Internet Identity.",
+    "Advanced computer-vision analysis of uploaded images; uploaded images are treated as user-provided context and metadata/notes only."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal wordmark logo reading \"StyleSense\" with a chic fashion aesthetic (stylesense-logo.dim_512x256.png)",
+      "Editorial-style hero illustration featuring wardrobe/clothing silhouettes on a warm neutral background (stylesense-hero.dim_1600x900.png)"
+    ],
+    "edits": []
+  }
+}
